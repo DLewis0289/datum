@@ -121,6 +121,11 @@ figcaption{font-size:.85rem;color:var(--soft);margin-top:10px}
 .titleblock b{display:block;font-size:1.02rem;margin-bottom:4px}
 .titleblock span{color:var(--soft);font-size:.95rem}
 
+.next{margin-top:34px;border-top:1.5px solid var(--ink)}
+.next div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;padding:20px 0;border-bottom:1px solid var(--hair)}
+.next b{font-size:1.1rem}
+.next span{color:var(--soft);max-width:var(--measure)}
+@media (max-width:860px){.next div{grid-template-columns:1fr;gap:4px}}
 footer{margin-top:110px;border-top:2px solid var(--teal);padding:28px 0 48px;display:flex;flex-wrap:wrap;gap:12px 40px;
   justify-content:space-between;color:var(--soft);font-size:.92rem}
 footer strong{color:var(--ink)}
@@ -218,6 +223,18 @@ footer strong{color:var(--ink)}
 <section>
   <div class="split">
     <div class="copy">
+      <h2 class="big">Suggest a fix</h2>
+      <p>When a job is going to be late, click Fix and Datum lays out the ways to get it back on time: move it up someone's list, or give it to whoever has room.</p>
+      <p>Each choice shows exactly what else would move and whether it stays on time, so you pick the one that costs least. If nothing works, it says so, and you can change the due date with the client instead.</p>
+    </div>
+    <figure class="effectshot"><img src="img/fix.png" alt="The Suggest a fix window offering three ways to get a late job back on time, each listing what else would move" width="560" height="378" loading="lazy">
+      <figcaption>Three ways to get a late job back on time.</figcaption></figure>
+  </div>
+</section>
+
+<section>
+  <div class="split flip">
+    <div class="copy">
       <h2 class="big">Every project, every client</h2>
       <p>Projects, clients, consultants and notes live together, so nobody has to ask where things stand. Open a project to see who it's with, what's outstanding, and its history.</p>
       <p>The Dashboard shows what's active, what's due soon, and what's being worked on right now.</p>
@@ -228,13 +245,22 @@ footer strong{color:var(--ink)}
 </section>
 
 <section>
-  <div class="split flip">
+  <div class="split">
     <div class="copy">
       <h2 class="big">Reports that compare against the plan</h2>
       <p>See which jobs finished on time, how far the schedule moved from the first plan, and where the time went. Print it or save it for the next meeting.</p>
     </div>
     <figure><img src="img/reports.png" alt="The Datum Reports screen comparing finished jobs with their due dates" width="1500" height="900" loading="lazy">
       <figcaption>Reports.</figcaption></figure>
+  </div>
+</section>
+
+<section id="next">
+  <h2 class="big">Coming next</h2>
+  <p class="copy" style="color:var(--soft);max-width:var(--measure);margin:0">Where Datum is headed after the current release.</p>
+  <div class="next">
+    <div><b>Time tracking</b><span>Log hours against each job and see how the plan compared with the time it really took.</span></div>
+    <div><b>Signed Windows installer</b><span>Installs and updates without security warnings, with proper licensing built in.</span></div>
   </div>
 </section>
 
@@ -335,7 +361,7 @@ document.getElementById("cancelBtn").onclick = () => {
 };
 document.getElementById("goBtn").onclick = () => {
   live.classList.remove("preview"); live.classList.add("done");
-  status.textContent = "1 job is going to be late: Whitfield Residence. Time to call the client."; status.classList.add("bad");
+  status.textContent = "1 job is going to be late: Whitfield Residence. In Datum, its Fix button would now show the ways to get it back on time."; status.classList.add("bad");
   resetBtn.hidden = false; resetBtn.focus();
 };
 resetBtn.onclick = () => {
