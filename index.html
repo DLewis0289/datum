@@ -262,15 +262,14 @@ footer strong{color:var(--ink)}
 const DAYS = 25;
 const people = [
   {name:"Alex Morgan", role:"Design", jobs:[
-    {t:"Okafor Kitchen", d:3, due:9, c:"--b1"},
+    {t:"Okafor Remodel", d:3, due:9, c:"--b1"},
     {t:"Harmon Lake House", d:5, due:15, c:"--b2"},
-    {t:"Whitfield Garage", d:2, due:12, c:"--b4"}]},
+    {t:"Whitfield Residence", d:2, due:12, c:"--b4"}]},
   {name:"Sam Rivera", role:"Rendering", jobs:[
     {t:"Coastal Model Home", d:3, due:14, c:"--b3"},
     {t:"Coastal Spec Lot 7", d:4, due:20, c:"--b2"}]},
   {name:"Jordan Lee", role:"Drafting", jobs:[
-    {t:"Walk-in markup", d:1, due:null, c:"--b5"},
-    {t:"Albers Porch", d:3, due:6, c:"--b4"},
+        {t:"Cedar Grove Church", d:4, due:6, c:"--b4"},
     {t:"Coastal Spec Lot 7", d:6, due:20, c:"--b2"}]}
 ];
 const RUSH = 4;
@@ -336,7 +335,7 @@ document.getElementById("cancelBtn").onclick = () => {
 };
 document.getElementById("goBtn").onclick = () => {
   live.classList.remove("preview"); live.classList.add("done");
-  status.textContent = "1 job is going to be late: Whitfield Garage. Time to call the client."; status.classList.add("bad");
+  status.textContent = "1 job is going to be late: Whitfield Residence. Time to call the client."; status.classList.add("bad");
   resetBtn.hidden = false; resetBtn.focus();
 };
 resetBtn.onclick = () => {
